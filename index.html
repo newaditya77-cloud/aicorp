@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Corp Live</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--card:#fff;--tx:#14171f;--mu:#667085;--bd:#e3e6ec;--ac:#4f46e5;--ok:#16a34a;--wa:#d97706;--er:#dc2626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1117;--card:#181b24;--tx:#eef0f5;--mu:#9aa3b5;--bd:#2a2f3c;--ac:#818cf8;--ok:#4ade80;--wa:#fbbf24;--er:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1117;--card:#181b24;--tx:#eef0f5;--mu:#9aa3b5;--bd:#2a2f3c;--ac:#818cf8;--ok:#4ade80;--wa:#fbbf24;--er:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:14px 16px 6px}h1{font-size:19px;margin:0}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+main{padding:8px 14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid .card{margin:0}
+.n{font-size:24px;font-weight:700}.l{color:var(--mu);font-size:12px}
+h2{font-size:15px;margin:16px 2px 4px}
+input,select,button{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-bottom:8px}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:600}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.ok{background:var(--ok);color:#fff}button.er{background:var(--er)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar{height:7px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.out{white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:8px;padding:8px;margin-top:4px}.sub{font-size:12px;color:var(--mu)}.log{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--bd)}.log:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:10px 2px;font-size:11px;position:relative}nav button b{display:block;font-size:19px}
+nav button.on{color:var(--ac)}nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--er);color:#fff;border-radius:10px;font-size:10px;padding:0 5px}
+</style>
+</head>
+<body>
+<header><h1>🏢 AI Corp — Ruang CEO</h1><p>Simulasi perusahaan digital · karyawan AI nyata · data tersimpan di HP Anda</p></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<script>
+var DIV=[
+{id:"riset",n:"Riset & Strategi",e:"🔎",mgr:"Rina (Manajer)",k:["riset","analisis","pasar","strategi","kompetitor"],emp:["Dimas · Analis Pasar","Sari · Peneliti Tren","Bayu · Penyusun Strategi"],st:["Kumpulkan data","Analisis temuan","Susun rekomendasi"]},
+{id:"konten",n:"Konten & Marketing",e:"📣",mgr:"Maya (Manajer)",k:["kampanye","konten","iklan","sosmed","promosi","luncur","brand"],emp:["Nadia · Copywriter","Fajar · Desainer","Putri · Social Media"],st:["Tulis naskah","Buat visual","Jadwalkan publikasi"]},
+{id:"sales",n:"Penjualan & CS",e:"🤝",mgr:"Andi (Manajer)",k:["jual","pelanggan","klien","penawaran","lead","customer"],emp:["Rudi · Sales Exec","Lina · Customer Success","Tono · Lead Researcher"],st:["Cari prospek","Hubungi & follow up","Tutup kesepakatan"]},
+{id:"produk",n:"Produk & Engineering",e:"🛠️",mgr:"Budi (Manajer)",k:["aplikasi","fitur","produk","website","kode","bug","sistem"],emp:["Eko · Backend Dev","Dewi · Frontend Dev","Gilang · QA Tester"],st:["Rancang solusi","Bangun","Uji coba"]},
+{id:"uang",n:"Keuangan & Operasional",e:"💰",mgr:"Wati (Manajer)",k:["biaya","anggaran","keuangan","laporan","pajak","gaji","operasional"],emp:["Hana · Akuntan","Yusuf · Analis Anggaran","Ika · Staf Operasional"],st:["Kumpulkan angka","Hitung & rekonsiliasi","Susun laporan"]},
+{id:"legal",n:"Legal & Compliance",e:"⚖️",mgr:"Surya (Manajer)",k:["kontrak","legal","hukum","izin","kebijakan","privasi"],emp:["Citra · Legal Officer","Arif · Analis Risiko","Vina · Staf Kepatuhan"],st:["Tinjau regulasi","Nilai risiko","Siapkan dokumen"]}
+];
+var S,view="dash",KEY="aicorp_live1",busy=false,wait=0;
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+if(!S)S={t:[],log:[],seq:1,emp:{},key:"",model:"gemini-4-hydrogen",calls:0};
+DIV.forEach(function(d){d.emp.forEach(function(x){if(!S.emp[x])S.emp[x]={done:0,rev:0,sc:80}})})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dv(id){return DIV.filter(function(d){return d.id==id})[0]}
+function gt(id){return S.t.filter(function(x){return x.id==id})[0]}
+function lg(x){var d=new Date();S.log.unshift(("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" · "+x);S.log=S.log.slice(0,50)}
+function pick(txt){txt=txt.toLowerCase();var b=null,s=0;DIV.forEach(function(d){var c=0;d.k.forEach(function(k){if(txt.indexOf(k)>-1)c++});if(c>s){s=c;b=d}});return b?b.id:"riset"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ask(sys,u){return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(S.model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:u}]}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));var p=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;if(!p)throw new Error("Respons kosong");S.calls++;return p.map(function(x){return x.text||""}).join("").trim()})})}
+function add(){var t=document.getElementById("ti").value.trim();if(!t)return;var sel=document.getElementById("ds").value,id=sel=="auto"?pick(t):sel,d=dv(id);
+S.t.push({id:S.seq++,title:t,div:id,pr:document.getElementById("pr").value,st:"queue",rev:0,sum:"",subs:d.st.map(function(s,i){return{t:s,e:d.emp[i],out:"",ok:0}})});
+lg("CEO memberi tugas “"+t+"” → Chief of Staff menunjuk "+d.n);save();view="tasks";render()}
+function tp(t){return Math.round(100*t.subs.filter(function(s){return s.ok}).length/t.subs.length)}
+function work(){if(busy||Date.now()<wait||!S.key)return;
+var run=S.t.filter(function(t){return t.st=="run"}).length;
+S.t.forEach(function(t){if(t.st=="queue"&&run<2){t.st="run";run++;lg(dv(t.div).mgr+" membagi tugas “"+t.title+"” ke timnya")}});
+var t=S.t.filter(function(x){return x.st=="run"})[0];if(!t)return;var d=dv(t.div),sub=null;
+for(var i=0;i<t.subs.length;i++){if(!t.subs[i].ok){sub=t.subs[i];break}}
+var sys,u,fin=!sub;
+if(sub){var prev=t.subs.filter(function(s){return s.ok}).map(function(s){return "["+s.t+" oleh "+s.e+"]\n"+s.out}).join("\n\n");
+sys="Kamu adalah "+sub.e+" di divisi "+d.n+", melapor ke "+d.mgr+" dan CEO. Tulis hasil kerja nyata, konkret, siap pakai, dalam Bahasa Indonesia, maksimal 180 kata, tanpa basa-basi.";
+u="Tugas CEO: "+t.title+"\nLangkahmu: "+sub.t+(prev?"\n\nHasil rekan sebelumnya:\n"+prev:"")+(sub.fb?"\n\nCatatan revisi dari CEO (wajib diterapkan): "+sub.fb:"")}
+else{sys="Kamu adalah "+d.mgr+" di divisi "+d.n+". Tinjau kualitas hasil timmu dan tulis laporan eksekutif untuk CEO dalam Bahasa Indonesia: ringkasan, poin penting, risiko, dan langkah berikutnya. Maksimal 200 kata.";
+u="Tugas CEO: "+t.title+"\n\n"+t.subs.map(function(s){return "["+s.t+" oleh "+s.e+"]\n"+s.out}).join("\n\n")}
+busy=true;S.err="";render();
+ask(sys,u).then(function(o){if(fin){t.sum=o;t.st="review";lg(d.mgr+" mengirim laporan “"+t.title+"” → menunggu persetujuan CEO")}else{sub.out=o;sub.ok=1;sub.fb="";lg(sub.e.split(" · ")[0]+" selesai: "+sub.t)}})
+.catch(function(e){S.err=e.message;wait=Date.now()+20000})
+.then(function(){busy=false;save();render()})}
+function ap(id){var t=gt(id);t.st="done";t.subs.forEach(function(s){var e=S.emp[s.e];e.done++;e.sc=Math.min(100,e.sc+1)});lg("CEO menyetujui “"+t.title+"”");save();render()}
+function rv(id){var f=prompt("Catatan revisi untuk tim (apa yang harus diperbaiki?)");if(!f)return;var t=gt(id),s=t.subs[t.subs.length-1];s.ok=0;s.fb=f;t.rev++;t.st="run";var e=S.emp[s.e];e.rev++;e.sc=Math.max(50,e.sc-2);lg("CEO meminta revisi “"+t.title+"”");save();render()}
+function del(id){if(confirm("Hapus tugas ini?")){S.t=S.t.filter(function(x){return x.id!=id});save();render()}}
+function reset(){if(confirm("Hapus semua data perusahaan? (API key juga terhapus)")){try{localStorage.removeItem(KEY)}catch(e){}load();render()}}
+function sv(){S.key=document.getElementById("ak").value.trim();S.model=document.getElementById("md").value.trim()||"gemini-4-hydrogen";save();wait=0;var o=document.getElementById("tr");o.textContent="Menguji…";ask("Jawab singkat.","Balas hanya: Siap, CEO!").then(function(x){o.textContent="✅ Berhasil: "+x}).catch(function(e){o.textContent="❌ "+e.message})}
+function cnt(s){return S.t.filter(function(t){return t.st==s}).length}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>'}
+function tcard(t,act){var d=dv(t.div),lab={queue:"Antre",run:"Berjalan",review:"Perlu persetujuan",done:"Selesai"}[t.st];
+var h='<div class="card"><div class="row"><b>'+d.e+" "+esc(t.title)+'</b><span class="tag">'+lab+'</span></div><div class="sub">'+d.n+" · "+t.pr+(t.rev?" · revisi "+t.rev:"")+"</div>"+bar(tp(t));
+t.subs.forEach(function(s){h+='<details style="margin-top:6px"><summary class="sub">'+(s.ok?"✅":"⏳")+" "+s.t+" — "+s.e.split(" · ")[0]+"</summary>"+(s.out?'<div class="out">'+esc(s.out)+"</div>":"")+"</details>"});
+if(t.sum)h+='<details open style="margin-top:6px"><summary class="sub"><b>📄 Laporan manajer</b></summary><div class="out">'+esc(t.sum)+"</div></details>";
+if(act&&t.st=="review")h+='<div class="row" style="margin-top:10px"><button class="ok" onclick="ap('+t.id+')">Setujui</button><button class="g" onclick="rv('+t.id+')">Minta revisi</button></div>';
+if(t.st!="run")h+='<div style="margin-top:8px"><button class="g" onclick="del('+t.id+')">Hapus</button></div>';
+return h+"</div>"}
+function render(){var h="";
+if(!S.key&&view!="set")h+='<div class="card" style="border-color:var(--wa)">⚠️ Karyawan AI belum aktif. Buka tab <b>Setelan</b> dan masukkan API key gratis.<br><br><button onclick="go(\'set\')">Buka Setelan</button></div>';
+if(S.err)h+='<div class="card" style="border-color:var(--er)">❌ '+esc(S.err)+'<div class="sub">Mencoba lagi otomatis dalam 20 detik.</div></div>';
+if(busy)h+='<div class="sub" style="padding:2px 4px">⚙️ Karyawan AI sedang bekerja…</div>';
+if(view=="dash"){
+h+='<div class="grid"><div class="card"><div class="n">'+cnt("run")+'</div><div class="l">Sedang berjalan</div></div><div class="card"><div class="n">'+cnt("queue")+'</div><div class="l">Dalam antrean</div></div><div class="card"><div class="n" style="color:var(--wa)">'+cnt("review")+'</div><div class="l">Menunggu Anda</div></div><div class="card"><div class="n" style="color:var(--ok)">'+cnt("done")+'</div><div class="l">Selesai</div></div></div>';
+h+='<div class="card"><div class="l">Panggilan AI dipakai</div><div class="n">'+S.calls+'</div><div class="sub">Model: '+esc(S.model)+" · biaya Rp0 selama di batas kuota gratis.</div></div><h2>Kinerja divisi</h2>";
+DIV.forEach(function(d){var a=0;d.emp.forEach(function(x){a+=S.emp[x].sc});a=Math.round(a/d.emp.length);var dn=S.t.filter(function(t){return t.div==d.id&&t.st=="done"}).length;
+h+='<div class="card"><div class="row"><b>'+d.e+" "+d.n+'</b><span class="tag">Skor '+a+'</span></div>'+bar(a)+'<div class="sub">'+d.mgr+" · "+dn+" tugas selesai</div></div>"});
+h+="<h2>Log aktivitas</h2><div class=\"card\">"+(S.log.length?S.log.slice(0,12).map(function(x){return '<div class="log">'+esc(x)+"</div>"}).join(""):'<div class="sub">Belum ada aktivitas.</div>')+"</div>"}
+if(view=="new")h+='<div class="card"><b>Perintah CEO</b><div class="sub" style="margin-bottom:8px">Contoh: Buat rencana kampanye peluncuran produk kopi</div><input id="ti" placeholder="Tulis tugas…"><select id="ds"><option value="auto">Divisi: otomatis (Chief of Staff)</option>'+DIV.map(function(d){return'<option value="'+d.id+'">'+d.e+" "+d.n+"</option>"}).join("")+'</select><select id="pr"><option>Normal</option><option>Tinggi</option><option>Rendah</option></select><button onclick="add()" style="width:100%">Kirim tugas</button></div>';
+if(view=="tasks"){var a=S.t.filter(function(t){return t.st!="done"}).reverse();h+="<h2>Tugas aktif</h2>"+(a.length?a.map(function(t){return tcard(t,false)}).join(""):'<div class="sub">Tidak ada tugas aktif.</div>')}
+if(view=="inbox"){var r=S.t.filter(function(t){return t.st=="review"});h+="<h2>Kotak persetujuan</h2>"+(r.length?r.map(function(t){return tcard(t,true)}).join(""):'<div class="sub">Tidak ada yang menunggu persetujuan.</div>');var dn=S.t.filter(function(t){return t.st=="done"}).reverse();if(dn.length)h+="<h2>Riwayat selesai</h2>"+dn.slice(0,8).map(function(t){return tcard(t,false)}).join("")}
+if(view=="team")DIV.forEach(function(d){h+='<h2>'+d.e+" "+d.n+'</h2><div class="card"><div class="sub">Manajer: '+d.mgr+"</div>"+d.emp.map(function(x){var e=S.emp[x];return'<div class="row" style="margin-top:8px"><span>'+x+'<div class="sub">'+e.done+" selesai · "+e.rev+' revisi</div></span><span class="tag">Skor '+e.sc+"</span></div>"}).join("")+"</div>"});
+if(view=="set")h+='<div class="card"><b>Aktifkan karyawan AI</b><div class="sub" style="margin:6px 0 10px">API key dari Google AI Studio (gratis). Disimpan hanya di browser HP ini.</div><input id="ak" type="password" placeholder="Tempel API key" value="'+esc(S.key)+'"><input id="md" placeholder="Nama model" value="'+esc(S.model)+'"><div class="sub" style="margin-bottom:8px">Jika error “model not found”, ganti nama model dengan yang tersedia di AI Studio.</div><button onclick="sv()" style="width:100%">Simpan & uji koneksi</button><div id="tr" class="sub" style="margin-top:8px"></div></div><div class="row" style="margin:14px 0"><button class="g" onclick="reset()">Reset semua data</button></div>';
+document.getElementById("m").innerHTML=h;nav()}
+function nav(){var tabs=[["dash","📊","Dashboard"],["new","➕","Tugas"],["tasks","📋","Berjalan"],["inbox","✅","Setuju"],["team","👥","Tim"],["set","⚙️","Setelan"]];
+document.getElementById("nav").innerHTML=tabs.map(function(t){var c=t[0]=="inbox"?cnt("review"):0;return'<button class="'+(view==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+"</b>"+t[2]+(c?'<span class="dot">'+c+"</span>":"")+"</button>"}).join("")}
+function go(v){view=v;render()}
+load();if(!S.key)view="set";render();setInterval(work,3000);
+</script>
+</body>
+</html>
