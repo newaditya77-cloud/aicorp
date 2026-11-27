@@ -106,7 +106,7 @@ document.getElementById("m").innerHTML=h;nav()}
 function nav(){var tabs=[["dash","📊","Dashboard"],["new","➕","Tugas"],["tasks","📋","Berjalan"],["inbox","✅","Setuju"],["team","👥","Tim"],["set","⚙️","Setelan"]];
 document.getElementById("nav").innerHTML=tabs.map(function(t){var c=t[0]=="inbox"?cnt("review"):0;return'<button class="'+(view==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+"</b>"+t[2]+(c?'<span class="dot">'+c+"</span>":"")+"</button>"}).join("")}
 function go(v){view=v;render()}
-load();if(!S.key)view="set";render();setInterval(work,3000);
+load();if(!S.key)view="set";render();setInterval(work,3000); 
 </script>
 </body>
 </html>
